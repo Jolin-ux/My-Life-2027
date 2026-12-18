@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My 2027</title>
+<meta name="claude:search" content="A personal life dashboard for 2027 with a Wheel of Life radar chart, top three goals, SPM subject marks with automatic grades, a weekly habit tracker, a daily planner and progress charts. Warm cream and honey-yellow design with serif headings and a night mode toggle. Similar to a goal tracker or bullet-journal planner.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,700;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf3dc;--glow:#f6e2a0;--card:#fffaec;--ink:#3b2a1e;--mut:#8a7360;--line:#eadcb8;--hon:#d9a441;--sage:#7c9a6b;--des:#7a4f33;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1711;--glow:#3a2d12;--card:#2a2119;--ink:#f4e8d0;--mut:#b3a187;--line:#3c3125;--hon:#e3b457;--sage:#95b484;--des:#f0d9a8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1711;--glow:#3a2d12;--card:#2a2119;--ink:#f4e8d0;--mut:#b3a187;--line:#3c3125;--hon:#e3b457;--sage:#95b484;--des:#f0d9a8;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;font:16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 420px at 50% -100px,var(--glow),transparent),var(--bg);min-height:100vh}
+[hidden]{display:none!important}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:500}
+main{max-width:980px;margin:0 auto;padding:0 16px 80px}
+header{padding:34px 0 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+h1{font-size:clamp(44px,9vw,76px);line-height:1;margin:0;letter-spacing:-.02em}
+#vis{width:100%;font:italic 400 clamp(17px,3.4vw,22px)/1.45 Fraunces,Georgia,serif;border:0;border-bottom:1px dashed var(--line);border-radius:0;padding:8px 0;color:var(--mut);background:transparent}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;background:var(--bg)}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-size:14px;padding:5px 13px;border:1px solid var(--line);border-radius:99px}
+section{margin:44px 0}
+h2{font-size:clamp(26px,5vw,34px);margin:0 0 14px}
+h3{font-size:19px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 6px 18px -12px rgba(80,50,20,.35)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+#stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:18px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column}
+.st b{font-size:34px;line-height:1.1}.st span{color:var(--mut);font-size:14px}
+input,select,button{font:inherit;color:inherit}
+input,select{background:transparent;border:1px solid var(--line);border-radius:10px;padding:6px 9px;min-width:0}
+input[type=checkbox]{accent-color:var(--sage);width:20px;height:20px}
+button{cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+button.pri{background:var(--hon);border-color:var(--hon);color:#2b1d10;font-weight:700}
+:focus-visible{outline:2px solid var(--hon);outline-offset:2px}
+.mut{color:var(--mut);font-size:14px;margin:4px 0 0}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hon);border-radius:9px;transition:width .25s}
+.n{font-size:38px;line-height:1.1;margin:8px 0}
+.wheel{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}
+svg{width:100%;height:auto;display:block}
+svg text{font:11px Nunito,sans-serif;fill:var(--ink)}svg .ax{fill:var(--mut)}
+.rg{fill:none;stroke:var(--line);stroke-width:1}
+.rc{fill:var(--hon);fill-opacity:.35;stroke:var(--hon);stroke-width:2.5}
+.rd{fill:none;stroke:var(--des);stroke-width:2;stroke-dasharray:5 4}
+.ln{fill:none;stroke:var(--hon);stroke-width:2.5}svg circle{fill:var(--hon)}
+.lg{font-size:13px;margin-right:14px;color:var(--mut)}.lg:before{content:"";display:inline-block;width:18px;height:0;border-top:3px solid var(--hon);margin-right:6px;vertical-align:middle}.lg.d:before{border-top:2px dashed var(--des)}
+.wt{display:grid;grid-template-columns:1fr 62px 62px;gap:6px 8px;align-items:center}.wt b{font-size:13px;color:var(--mut);font-weight:600}
+.wt input{width:100%;text-align:center}
+.rt{display:flex;align-items:center;gap:6px;margin-bottom:8px}.rt input{width:70px;font-size:20px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.gh{margin:22px 0 2px;color:var(--des)}
+.g{padding:12px 0;border-top:1px solid var(--line)}
+.gt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.gc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.mk{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:5px}.mk input{width:64px}
+.gd{font:700 20px Fraunces,Georgia,serif;min-width:40px;text-align:center;color:var(--des)}
+.tag{font-size:12px;padding:1px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.tag.high{background:var(--hon);border-color:var(--hon);color:#2b1d10}
+.ic{padding:4px 12px;font-size:14px}
+.h,.t{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.hn,.tn{flex:1 1 150px}
+.d{width:36px;height:36px;padding:0;border-radius:50%;font-size:12px;color:var(--mut);border-width:1.5px}
+.d.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.t.dn .tn{text-decoration:line-through;color:var(--mut)}
+.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.add input{flex:1 1 160px}
+#wk{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));margin-top:10px}
+#wk label{font-size:12px;color:var(--mut);display:flex;flex-direction:column}#wk input{width:100%;text-align:center}
+#res{display:grid;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rs{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:14px}.rs .bar{grid-column:1/-1}
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:20px;width:min(420px,92vw)}
+dialog::backdrop{background:rgba(40,25,10,.45)}
+dialog label{display:flex;flex-direction:column;gap:3px;margin:10px 0;font-size:14px;color:var(--mut)}
+dialog label.ck{flex-direction:row;align-items:center;gap:8px}
+.btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>My 2027</h1>
+<button id="th" type="button">Night mode</button>
+<input id="vis" aria-label="My vision for 2027" placeholder="Write your vision for December 2027">
+</header>
+<div id="stats"></div>
+<nav aria-label="Sections"><a href="#now">Right now</a><a href="#big">Big three</a><a href="#areas">Life areas</a><a href="#goals">Goals</a><a href="#habits">Habits</a><a href="#plan">Today</a><a href="#prog">Progress</a></nav>
+
+<section id="now"><h2>My life right now</h2>
+<div class="wheel"><div class="card"><div id="radar"></div><span class="lg">Now</span><span class="lg d">Desired</span></div>
+<div class="card"><h3>Rate each area out of 10</h3><div class="wt" id="wt"><b></b><b>Now</b><b>Desired</b></div></div></div></section>
+
+<section id="big"><h2>My big three</h2><div class="grid" id="bigs"></div></section>
+
+<section id="areas"><h2>Life areas</h2><div class="grid" id="areasg"></div></section>
+
+<section id="goals"><h2>All my goals</h2>
+<div class="fl"><select id="fa" data-k="fl" data-f="a" aria-label="Area"></select><select id="fp" data-k="fl" data-f="p" aria-label="Priority"></select><select id="fd" data-k="fl" data-f="d" aria-label="Deadline"></select><select id="fs" data-k="fl" data-f="s" aria-label="Status"></select><button id="addg" type="button" class="pri">Add goal</button></div>
+<div class="card" id="glist"></div></section>
+
+<section id="habits"><h2>Habits</h2>
+<div class="card" style="margin-bottom:12px"><h3>Habit of the week</h3><div class="add" style="margin:0;align-items:center"><select id="how" data-k="how" aria-label="Habit of the week"></select><span class="n serif" id="hown"></span></div></div>
+<div class="card"><div id="hlist"></div><div class="add"><input id="nh" placeholder="New habit" aria-label="New habit"><button id="addh" type="button">Add habit</button></div></div></section>
+
+<section id="plan"><h2>Today</h2>
+<div class="card"><div id="tlist"></div><div class="add"><input id="nt" placeholder="New task" aria-label="New task"><select id="tgoal" aria-label="Linked goal"></select><button id="addt" type="button">Add task</button></div></div></section>
+
+<section id="prog"><h2>Progress</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+<div class="card"><h3>Year elapsed</h3><div id="yr"></div></div>
+<div class="card"><h3>Weekly execution, weeks 1 to 12</h3><div id="line"></div><div id="wk"></div>
+<div class="add" style="align-items:center"><button id="fin" type="button">Finish this week</button><span class="mut" id="wkn"></span></div></div></div>
+<div class="card" style="margin-top:12px"><h3>Results by goal</h3><div id="res"></div></div></section>
+</main>
+
+<dialog id="dlg"><form id="gf"><h3 id="dt">Add goal</h3>
+<label>Goal<input id="f_t" required></label>
+<label>Area<select id="f_a"></select></label>
+<label>Priority<select id="f_p"><option value="high">High<option value="med">Medium<option value="low">Low</select></label>
+<label>Deadline<input id="f_d" type="date"></label>
+<label>Status<select id="f_s"><option value="active">Active<option value="paused">Paused<option value="done">Reached</select></label>
+<label class="ck" id="f_mc"><input type="checkbox" id="f_m"> Track as a subject with marks</label>
+<label id="f_mw">Target mark<input id="f_tg" type="number" min="1" max="100" value="80"></label>
+<div class="btns"><button type="button" id="f_x">Delete goal</button><button type="button" id="f_c">Cancel</button><button class="pri">Save goal</button></div></form></dialog>
+
+<script>
+const K='my2027_v1',AREAS=['Study','Health & Energy','Family','Friends','Money','Joy','Personal Growth','Home'],SUBJ=['Bahasa Melayu','English','Mathematics','Sejarah','Add Math','Chemistry','Biology','Physics','Moral','Computer Science'],W=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9),cl=(v,a,b)=>Math.max(a,Math.min(b,+v||0));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const O=(a,v)=>a.map(([k,l])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(l)}</option>`).join('');
+function def(){
+ const g=(id,t,a,p,d,x)=>Object.assign({id,t,a,p,d,st:'active',pr:0},x||{});
+ const goals=[g('spm','All A’s in SPM','Study','high','2027-11-30',{auto:1}),...SUBJ.map((n,i)=>g('s'+i,n,'Study','high','2027-11-30',{m:1,c:'',tg:80})),
+ g('save','Save RM5000','Money','high','2027-12-31'),g('sleep','Sleep at 9pm, wake at 5am','Health & Energy','high','2027-12-31'),g('ex','Exercise three times a week','Health & Energy','med','2027-12-31'),
+ g('ph','Phone under 2 hours a day','Personal Growth','med','2027-12-31'),g('proc','Stop procrastinating on study','Personal Growth','high','2027-12-31'),
+ g('fam','Family time every week, argue less','Family','med','2027-12-31'),g('club','Join a school club','Friends','low','2027-06-30'),g('desk','Clean study desk and tidy room','Home','low','2027-03-31'),
+ g('joy','Hobby and rest time without guilt','Joy','med','2027-12-31'),g('mk','Finish one creative project','Joy','low','2027-09-30')];
+ const hb=['Sleep by 9pm','Exercise 20 minutes','Focused study session','Phone under 2 hours','Tidy my desk','Family time','Music or a walk to unwind'].map(n=>({id:uid(),n,d:Array(7).fill(false)}));
+ return{theme:null,vision:'Calm, proud and healthy, close to my family. Disciplined but happy, confident in my grades, and free after SPM with no regrets.',
+ wheel:[['Study',6,8],['Health',6,9],['Creative',8,9],['Money',5,8],['Love & Family',7,9],['Personal',6,9],['Joy',6,9],['Home',6,8],['Community',5,8]].map(([n,c,d])=>({n,c,d})),
+ life:{'Study':6,'Health & Energy':6,'Family':7,'Friends':5,'Money':5,'Joy':6,'Personal Growth':6,'Home':6},
+ goals,big:['spm','save','sleep'],habits:hb,how:hb[0].id,
+ tasks:[['Add Math: 5 practice questions','s4'],['Physics: review one chapter','s7'],['Tidy desk for 10 minutes','desk'],['Phone off by 8pm','ph'],['Walk for 20 minutes','ex'],['Put RM5 aside from pocket money','save']].map(([t,g])=>({id:uid(),t,g,x:false})),
+ weeks:Array(12).fill(0),wk:0,f:{a:'all',p:'all',d:'all',s:'all'}}}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.goals)S=def();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const gr=m=>m===''||m==null?'–':m>=90?'A+':m>=80?'A':m>=70?'A-':m>=65?'B+':m>=60?'B':m>=55?'C+':m>=50?'C':m>=45?'D':m>=40?'E':'G';
+const subj=()=>S.goals.filter(g=>g.m);
+const pg=g=>g.auto?(subj().length?Math.round(subj().reduce((a,x)=>a+pg(x),0)/subj().length):0):g.m?(g.c===''?0:Math.min(100,Math.round(g.c/(+g.tg||1)*100))):cl(g.pr,0,100);
+const got=g=>g.m?(g.c!==''&&+g.c>=+g.tg):(g.st==='done'||pg(g)>=100);
+const stt=g=>got(g)?'reached':g.st==='paused'?'paused':'active';
+const gt=id=>(S.goals.find(g=>g.id===id)||{t:''}).t;
+function exec(){const h=S.habits.length*7,t=S.tasks.length,a=S.habits.reduce((n,x)=>n+x.d.filter(Boolean).length,0)+S.tasks.filter(x=>x.x).length;return h+t?Math.round(a/(h+t)*100):0}
+function theme(){const d=S.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=d;$('#th').textContent=d==='dark'?'Day mode':'Night mode'}
+function tp(){const a=S.goals;$('#stats').innerHTML=[['Total Goals',a.length],['Active Goals',a.filter(g=>stt(g)==='active').length],['Weekly Execution %',exec()+'%'],['Goals Reached',a.filter(got).length]].map(([l,v])=>`<div class="st"><b class="serif">${v}</b><span>${l}</span></div>`).join('')}
+function radar(){const n=S.wheel.length,cx=170,cy=155,R=100,pt=(v,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+R*v/10*Math.cos(a),cy+R*v/10*Math.sin(a)]};
+ const poly=k=>S.wheel.map((w,i)=>pt(cl(w[k],0,10),i).map(x=>x.toFixed(1)).join(',')).join(' ');let s='';
+ [2,4,6,8,10].forEach(r=>{s+=`<polygon class="rg" points="${S.wheel.map((_,i)=>pt(r,i).join(',')).join(' ')}"/>`});
+ S.wheel.forEach((w,i)=>{const[x,y]=pt(10,i),[lx,ly]=pt(11.8,i);s+=`<line class="rg" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/><text x="${lx}" y="${ly+4}" text-anchor="${lx<cx-8?'end':lx>cx+8?'start':'middle'}">${esc(w.n)}</text>`});
+ $('#radar').innerHTML=`<svg viewBox="0 0 340 310" role="img" aria-label="Wheel of Life, now compared with desired">${s}<polygon class="rd" points="${poly('d')}"/><polygon class="rc" points="${poly('c')}"/></svg>`}
+function big(){$('#bigs').innerHTML=S.big.map((id,i)=>{const g=S.goals.find(x=>x.id===id),p=g?pg(g):0;return`<div class="card"><select data-k="big" data-i="${i}" aria-label="Goal ${i+1}">${O(S.goals.map(x=>[x.id,x.t]),id)}</select><div class="n serif">${p}%</div><div class="bar"><i style="width:${p}%"></i></div><p class="mut">${g?esc(g.a)+(g.d?', due '+g.d:''):''}</p></div>`}).join('')}
+function areas(){$('#areasg').innerHTML=AREAS.map((a,i)=>{const v=S.life[a],c=S.goals.filter(g=>g.a===a).length;return`<div class="card"><h3>${a}</h3><div class="rt"><input type="number" min="0" max="10" step="0.5" value="${v}" data-k="life" data-a="${esc(a)}" data-i="${i}" aria-label="${a} rating"><span>/ 10</span></div><div class="bar"><i id="lb${i}" style="width:${v*10}%"></i></div><p class="mut">${c} goal${c==1?'':'s'}</p></div>`}).join('')}
+const row=g=>{const p=pg(g),m=g.m?`<label class="mk">Now <input type="number" min="0" max="100" value="${g.c}" data-k="mk" data-f="c" data-id="${g.id}" placeholder="–"></label><label class="mk">Target <input type="number" min="1" max="100" value="${g.tg}" data-k="mk" data-f="tg" data-id="${g.id}"></label><b class="gd" id="gd${g.id}">${gr(g.c)}</b>`:g.auto?'':`<label class="mk">Done <input type="number" min="0" max="100" value="${g.pr||0}" data-k="pr" data-id="${g.id}">%</label>`;
+ return`<div class="g"><div class="gt"><b>${esc(g.t)}</b><span class="tag ${g.p}">${{high:'High',med:'Medium',low:'Low'}[g.p]}</span><span class="mut" id="gs${g.id}">${stt(g)}${g.d?', due '+g.d:''}</span></div><div class="gc">${m}<button class="ic" data-k="edit" data-id="${g.id}">Edit</button></div><div class="bar"><i id="gb${g.id}" style="width:${p}%"></i></div></div>`};
+function goals(){const F=S.f,t=new Date().toISOString().slice(0,10),n30=new Date(Date.now()+30*864e5).toISOString().slice(0,10);
+ const ok=g=>(F.a==='all'||g.a===F.a)&&(F.p==='all'||g.p===F.p)&&(F.s==='all'||stt(g)===F.s)&&(F.d==='all'||(F.d==='over'?g.d&&g.d<t&&!got(g):F.d==='30'?g.d&&g.d>=t&&g.d<=n30:!g.d));
+ let h='';AREAS.forEach(a=>{const L=S.goals.filter(g=>g.a===a&&ok(g));if(L.length)h+=`<h3 class="gh">${a}</h3>`+L.map(row).join('')});
+ $('#glist').innerHTML=h||'<p class="mut">No goals match these filters. Change a filter or add a goal.</p>'}
+function ru(){S.goals.forEach(g=>{const e=i=>document.getElementById(i+g.id);if(e('gb'))e('gb').style.width=pg(g)+'%';if(e('gd'))e('gd').textContent=gr(g.c);if(e('gs'))e('gs').textContent=stt(g)+(g.d?', due '+g.d:'')})}
+function habits(){const hh=S.habits.find(x=>x.id===S.how)||S.habits[0];if(hh)S.how=hh.id;
+ $('#how').innerHTML=O(S.habits.map(h=>[h.id,h.n]),S.how);$('#hown').textContent=(hh?hh.d.filter(Boolean).length:0)+' / 7 days';
+ $('#hlist').innerHTML=S.habits.map(h=>`<div class="h"><input class="hn" value="${esc(h.n)}" data-k="hn" data-id="${h.id}" aria-label="Habit name">${h.d.map((v,i)=>`<button type="button" class="d${v?' on':''}" data-k="day" data-id="${h.id}" data-i="${i}" aria-pressed="${v}" title="${W[i]}">${W[i].slice(0,2)}</button>`).join('')}<button type="button" class="ic" data-k="hdel" data-id="${h.id}" aria-label="Delete habit">×</button></div>`).join('')||'<p class="mut">No habits yet. Add one below.</p>'}
+function plan(){$('#tlist').innerHTML=S.tasks.map(t=>`<div class="t${t.x?' dn':''}"><input type="checkbox" ${t.x?'checked':''} data-k="tx" data-id="${t.id}" aria-label="Done"><input class="tn" value="${esc(t.t)}" data-k="tn" data-id="${t.id}" aria-label="Task"><span class="mut">${esc(gt(t.g))}</span><button type="button" class="ic" data-k="tdel" data-id="${t.id}" aria-label="Delete task">×</button></div>`).join('')||'<p class="mut">No tasks yet. Add one below.</p>';
+ $('#tgoal').innerHTML=O(S.goals.map(g=>[g.id,g.t]),S.goals[0]&&S.goals[0].id)}
+function line(){const x=i=>30+i*26,y=v=>130-cl(v,0,100)*1.1;let s='';[0,50,100].forEach(v=>{s+=`<line class="rg" x1="30" x2="316" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="24" y="${y(v)+4}" text-anchor="end">${v}</text>`});
+ S.weeks.forEach((v,i)=>{s+=`<text class="ax" x="${x(i)}" y="150" text-anchor="middle">${i+1}</text><circle cx="${x(i)}" cy="${y(v)}" r="3.5"/>`});
+ $('#line').innerHTML=`<svg viewBox="0 0 340 160" role="img" aria-label="Weekly execution line chart">${s}<polyline class="ln" points="${S.weeks.map((v,i)=>x(i)+','+y(v)).join(' ')}"/></svg>`}
+function prog(){const n=new Date(),a=new Date(2027,0,1),b=new Date(2028,0,1),p=cl((n-a)/(b-a)*100,0,100);
+ $('#yr').innerHTML=`<div class="n serif">${p.toFixed(1)}%</div><div class="bar"><i style="width:${p}%"></i></div><p class="mut">${n<a?'2027 begins in '+Math.ceil((a-n)/864e5)+' days':'Day '+Math.ceil((n-a)/864e5)+' of 365'}</p>`;
+ line();$('#wk').innerHTML=S.weeks.map((v,i)=>`<label>Wk ${i+1}<input type="number" min="0" ma
