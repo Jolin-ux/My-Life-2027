@@ -4,7 +4,7 @@ A warm, cream-and-honey personal life dashboard that turns a whole year of goals
 
 ## Live Demo
 
-jolin-ux/My-Life-2027
+https://jolin-ux.github.io/My-Life-2027/
 
 ## Problem & Solution
 
